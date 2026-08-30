@@ -1,8 +1,11 @@
-import java.util.Scanner;
+import util.CustomerIdGenerator;
 
 public class BankManagementConsoleApp {
     public static void main(String[] args){
-        Scanner scanner = new Scanner(System.in);
+        CustomerIdGenerator generator = new CustomerIdGenerator();
+        System.out.println(generator.generate());
+        System.out.println(generator.generate());
+        System.out.println(generator.generate());
 
     }
 }
