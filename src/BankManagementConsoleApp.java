@@ -1,3 +1,4 @@
+import model.Customer;
 import repository.CustomerRepository;
 import util.CustomerIdGenerator;
 import service.CustomerService;

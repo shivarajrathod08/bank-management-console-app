@@ -24,15 +24,23 @@ public class CustomerService {
                                String phoneNumber,
                                String address
                                 ){
-       String customerId = customerIdGenerator.generate();
-       Customer customer = new Customer(
-                                        customerId,
-                                        fullName,
-                                        dateOfBirth,
-                                        parentOrGuardianName,
-                                        phoneNumber,
-                                        address);
 
-       customerRepository.save(customer);
+        if(fullName == null || fullName.isBlank()){
+            throw new IllegalArgumentException("Full name is required");
+        }
+            String customerId = customerIdGenerator.generate();
+            Customer customer = new Customer(
+                    customerId,
+                    fullName,
+                    dateOfBirth,
+                    parentOrGuardianName,
+                    phoneNumber,
+                    address);
+
+            customerRepository.save(customer);
+    }
+
+    public Customer findCustomer(String customerId){
+        return customerRepository.findById(customerId);
     }
 }
