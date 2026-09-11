@@ -5,11 +5,13 @@ import repository.CustomerRepository;
 import model.Customer;
 
 import java.time.LocalDate;
+import java.util.Collection;
 
 public class CustomerService {
 
-    CustomerIdGenerator customerIdGenerator;
-    CustomerRepository customerRepository;
+    private final CustomerIdGenerator customerIdGenerator;
+    private final CustomerRepository customerRepository;
+
     public CustomerService(CustomerIdGenerator customerIdGenerator,
                            CustomerRepository customerRepository){
         this.customerIdGenerator = customerIdGenerator;
@@ -42,5 +44,9 @@ public class CustomerService {
 
     public Customer findCustomer(String customerId){
         return customerRepository.findById(customerId);
+    }
+
+    public Collection<Customer> findAllCustomers(){
+        return customerRepository.findAll();
     }
 }
