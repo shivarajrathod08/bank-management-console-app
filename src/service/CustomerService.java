@@ -20,7 +20,7 @@ public class CustomerService {
     }
 
 
-    public void createCustomer(String fullName,
+    public Customer createCustomer(String fullName,
                                LocalDate dateOfBirth,
                                String parentOrGuardianName,
                                String phoneNumber,
@@ -40,6 +40,8 @@ public class CustomerService {
                     address);
 
             customerRepository.save(customer);
+
+            return customer;
     }
 
     public Customer findCustomer(String customerId){
